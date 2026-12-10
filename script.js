@@ -51,7 +51,6 @@ function initDetechApp() {
         return remaining;
     }
 
-    // Renderizado seguro: usa exclusivamente textContent para evitar XSS
     function appendSafeMessage(text, sender) {
         if (!aiChatMessages) return null;
         const msgDiv = document.createElement('div');
@@ -126,12 +125,11 @@ function initDetechApp() {
     if (aiToggleBtn && aiChatWindow) {
         updateQuotaUI();
 
-        // Mostrar globo corto de saludo tras 1.8s sin estorbar
         setTimeout(() => {
             if (!greetingDismissed && aiChatWindow.classList.contains('hidden') && aiGreetingBubble) {
                 aiGreetingBubble.classList.remove('hidden');
             }
-        }, 1800);
+        }, 1200);
 
         aiToggleBtn.addEventListener('click', (e) => {
             e.preventDefault();
@@ -199,13 +197,19 @@ function initDetechApp() {
         });
     }
 
-    /* --- NAVBAR SCROLL (Efecto Píldora Flotante) --- */
+    /* --- NAVBAR SCROLL OPTIMIZADO CON REQUESTANIMATIONFRAME --- */
     const navbar = document.getElementById('navbar');
     if (navbar) {
+        let isScrolling = false;
         window.addEventListener('scroll', () => {
-            if (window.scrollY > 40) navbar.classList.add('scrolled');
-            else navbar.classList.remove('scrolled');
-        });
+            if (!isScrolling) {
+                window.requestAnimationFrame(() => {
+                    navbar.classList.toggle('scrolled', window.scrollY > 40);
+                    isScrolling = false;
+                });
+                isScrolling = true;
+            }
+        }, { passive: true });
     }
 
     /* --- MÁQUINA DE ESCRIBIR --- */
@@ -237,10 +241,16 @@ function initDetechApp() {
 
     reveals.forEach(el => observer.observe(el));
 
-    /* --- CARRUSEL PROYECTOS (DUPLICACIÓN DOM INFINITO) --- */
+    /* --- CARRUSEL PROYECTOS (CLONADO DOM SIN RE-PARSEAR HTML) --- */
     const marqueeTrackProyectos = document.getElementById('marquee-track-proyectos');
     if (marqueeTrackProyectos) {
-        marqueeTrackProyectos.innerHTML += marqueeTrackProyectos.innerHTML;
+        const fragment = document.createDocumentFragment();
+        Array.from(marqueeTrackProyectos.children).forEach(item => {
+            const clone = item.cloneNode(true);
+            clone.setAttribute('aria-hidden', 'true');
+            fragment.appendChild(clone);
+        });
+        marqueeTrackProyectos.appendChild(fragment);
     }
 
     /* --- FAQ ACORDEÓN INTERACTIVO --- */
@@ -273,17 +283,24 @@ function initDetechApp() {
     const isTouchDevice = () => ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
 
     if (interactiveLogo && !isTouchDevice()) {
+        let tiltTicking = false;
         interactiveLogo.addEventListener('mousemove', (e) => {
-            const rect = interactiveLogo.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
+            if (!tiltTicking) {
+                window.requestAnimationFrame(() => {
+                    const rect = interactiveLogo.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
 
-            const rotateX = ((y - centerY) / centerY) * -15;
-            const rotateY = ((x - centerX) / centerX) * 15;
+                    const rotateX = ((y - centerY) / centerY) * -15;
+                    const rotateY = ((x - centerX) / centerX) * 15;
 
-            interactiveLogo.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.05, 1.05, 1.05)`;
+                    interactiveLogo.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.05, 1.05, 1.05)`;
+                    tiltTicking = false;
+                });
+                tiltTicking = true;
+            }
         });
 
         interactiveLogo.addEventListener('mouseleave', () => {

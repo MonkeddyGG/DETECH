@@ -2,10 +2,11 @@
 <html lang="es">
 
 <head>
-    <link rel="icon" type="image/png" href="assets/favicon-32x32.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DETECH | Agencia de Desarrollo, Diseño Web y Marketing</title>
+    <link rel="icon" type="image/png" href="assets/favicon-32x32.png">
+    <link rel="canonical" href="https://detech-dev.com/">
 
     <!-- Meta Etiquetas Básicas -->
     <meta name="description"
@@ -14,44 +15,44 @@
 
     <!-- Open Graph / WhatsApp / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://detech-dev.vercel.app/">
+    <meta property="og:url" content="https://detech-dev.com/">
     <meta property="og:title" content="DETECH — Arquitecturas Digitales de Alto Rendimiento">
     <meta property="og:description"
         content="Agencia de Diseño y Desarrollo Web. Sitios Optimizados, Marketing Digital.">
-    <meta property="og:image" content="https://detech-dev.vercel.app/assets/preview-detech.png">
+    <meta property="og:image" content="https://detech-dev.com/assets/preview-detech.png">
 
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://detech-dev.vercel.app/">
+    <meta name="twitter:url" content="https://detech-dev.com/">
     <meta name="twitter:title" content="DETECH — Arquitecturas Digitales de Alto Rendimiento">
     <meta name="twitter:description"
         content="Agencia de Diseño y Desarrollo Web. Sitios Optimizados, Marketing Digital.">
-    <meta name="twitter:image" content="https://detech-dev.vercel.app/assets/preview-detech.png">
+    <meta name="twitter:image" content="https://detech-dev.com/assets/preview-detech.png">
 
-    <link rel="stylesheet" href="style.css?v=4">
-
-    <!-- Tipografía Estilo Editorial + Técnica (Plus Jakarta Sans, Inter & JetBrains Mono) -->
+    <!-- Tipografía Estilo Editorial + Técnica -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
         rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css?v=5">
 </head>
 
 <body>
     <!-- Fondo Global Glassmorphism Negro y Azul Neón -->
-    <div class="global-glass-bg">
+    <div class="global-glass-bg" aria-hidden="true">
         <div class="glass-orb orb-1"></div>
         <div class="glass-orb orb-2"></div>
         <div class="glass-orb orb-3"></div>
     </div>
-    <div class="glass-overlay"></div>
+    <div class="glass-overlay" aria-hidden="true"></div>
 
     <!-- Navegación Premium Flotante -->
     <header id="navbar">
         <div class="nav-container">
             <a href="#inicio" class="logo">
-                <img src="assets/LOGO-DETECH.png" alt="DETECH Logo" id="logo-img">
+                <img src="assets/LOGO-DETECH.png" alt="DETECH Logo" id="logo-img" fetchpriority="high" decoding="async">
             </a>
 
             <div class="menu-toggle" id="mobile-menu" aria-label="Abrir menú">
@@ -71,7 +72,8 @@
 
                 <!-- Footer del menú móvil -->
                 <div class="mobile-menu-footer mobile-only">
-                    <img src="assets/LOGO-DETECH.png" alt="DETECH Logo" class="mobile-menu-logo">
+                    <img src="assets/LOGO-DETECH.png" alt="DETECH Logo" class="mobile-menu-logo" loading="lazy"
+                        decoding="async">
 
                     <a href="https://wa.me/525574211364?text=Hola%20DETECH,%20me%20gustar%C3%ADa%20solicitar%20una%20cotizaci%C3%B3n%20gratuita."
                         target="_blank" rel="noopener" class="btn-contact">COTIZAR</a>
@@ -167,7 +169,8 @@
                             <div class="orbit-ring ring-3"></div>
                         </div>
                         <div class="interactive-logo" id="interactive-logo">
-                            <img src="assets/LogoDETECHmini.png" alt="Logo DETECH" class="motor-logo">
+                            <img src="assets/LogoDETECHmini.png" alt="Logo DETECH" class="motor-logo"
+                                fetchpriority="high" decoding="async">
                             <div class="scan-line"></div>
                         </div>
                         <div class="tech-labels desktop-only">
@@ -189,7 +192,7 @@
                 <div class="about-visual-wrapper">
                     <div class="about-photo-frame">
                         <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80"
-                            alt="Equipo de desarrollo y estrategia digital DETECH" loading="lazy">
+                            alt="Equipo de desarrollo y estrategia digital DETECH" loading="lazy" decoding="async">
                         <div class="photo-tint-overlay"></div>
                     </div>
 
@@ -271,7 +274,7 @@
                 </div>
 
                 <div class="bento-grid">
-                    <!-- Bento 1: Páginas Web (Tarjeta Ancha) -->
+                    <!-- Bento 1: Páginas Web -->
                     <article class="bento-card bento-span-7 glass-panel reveal">
                         <div class="bento-top">
                             <div class="bento-icon">
@@ -302,7 +305,7 @@
                         </div>
                     </article>
 
-                    <!-- Bento 2: Tienda Online (Tarjeta Mediana) -->
+                    <!-- Bento 2: Tienda Online -->
                     <article class="bento-card bento-span-5 glass-panel reveal delay-1">
                         <div class="bento-top">
                             <div class="bento-icon">
@@ -426,7 +429,7 @@
         </section>
 
         <!-- =========================================
-             SECCIÓN PROYECTOS (INTACTA)
+             SECCIÓN PROYECTOS
              ========================================= -->
         <section id="proyectos" class="section-padding bg-subtle">
             <h2 class="section-title reveal">PROYECTOS <span class="text-gradient">DESTACADOS</span></h2>
@@ -438,15 +441,19 @@
                         rel="noopener">
                         <div class="devices-container">
                             <div class="mockup-laptop">
-                                <img src="./assets/Laptop.png" alt="Laptop" class="device-image">
+                                <img src="./assets/Laptop.png" alt="Laptop" class="device-image" loading="lazy"
+                                    decoding="async">
                                 <div class="screen-content-laptop">
-                                    <img src="./assets/proyecto1.jpg" alt="Calentadores Calderas Desktop">
+                                    <img src="./assets/proyecto1.jpg" alt="Calentadores Calderas Desktop" loading="lazy"
+                                        decoding="async">
                                 </div>
                             </div>
                             <div class="mockup-celular">
-                                <img src="./assets/celular.png" alt="Celular" class="device-image">
+                                <img src="./assets/celular.png" alt="Celular" class="device-image" loading="lazy"
+                                    decoding="async">
                                 <div class="screen-content-celular">
-                                    <img src="./assets/proyecto_cel_calderas.jpg" alt="Calentadores Calderas Mobile">
+                                    <img src="./assets/proyecto_cel_calderas.jpg" alt="Calentadores Calderas Mobile"
+                                        loading="lazy" decoding="async">
                                 </div>
                             </div>
                         </div>
@@ -457,15 +464,19 @@
                         rel="noopener">
                         <div class="devices-container">
                             <div class="mockup-laptop">
-                                <img src="./assets/Laptop.png" alt="Laptop" class="device-image">
+                                <img src="./assets/Laptop.png" alt="Laptop" class="device-image" loading="lazy"
+                                    decoding="async">
                                 <div class="screen-content-laptop">
-                                    <img src="./assets/Captura_AlitasDival.png" alt="Alitas Dival Desktop">
+                                    <img src="./assets/Captura_AlitasDival.png" alt="Alitas Dival Desktop"
+                                        loading="lazy" decoding="async">
                                 </div>
                             </div>
                             <div class="mockup-celular">
-                                <img src="./assets/celular.png" alt="Celular" class="device-image">
+                                <img src="./assets/celular.png" alt="Celular" class="device-image" loading="lazy"
+                                    decoding="async">
                                 <div class="screen-content-celular">
-                                    <img src="./assets/proyecto_cel_alitasdival.jpeg" alt="Alitas Dival Mobile">
+                                    <img src="./assets/proyecto_cel_alitasdival.jpeg" alt="Alitas Dival Mobile"
+                                        loading="lazy" decoding="async">
                                 </div>
                             </div>
                         </div>
@@ -476,15 +487,41 @@
                         rel="noopener">
                         <div class="devices-container">
                             <div class="mockup-laptop">
-                                <img src="assets/Laptop.png" alt="Laptop" class="device-image">
+                                <img src="assets/Laptop.png" alt="Laptop" class="device-image" loading="lazy"
+                                    decoding="async">
                                 <div class="screen-content-laptop">
-                                    <img src="assets/proyecto3.png" alt="FisioZully Desktop">
+                                    <img src="assets/proyecto3.png" alt="FisioZully Desktop" loading="lazy"
+                                        decoding="async">
                                 </div>
                             </div>
                             <div class="mockup-celular">
-                                <img src="assets/celular.png" alt="Celular" class="device-image">
+                                <img src="assets/celular.png" alt="Celular" class="device-image" loading="lazy"
+                                    decoding="async">
                                 <div class="screen-content-celular">
-                                    <img src="./assets/proyecto_cel_zully.jpeg" alt="FisioZully Mobile">
+                                    <img src="./assets/proyecto_cel_zully.jpeg" alt="FisioZully Mobile" loading="lazy"
+                                        decoding="async">
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- PROYECTO 4 -->
+                    <a href="https://grupocgr.com.mx" class="project-item mockup-combo" target="_blank" rel="noopener">
+                        <div class="devices-container">
+                            <div class="mockup-laptop">
+                                <img src="./assets/Laptop.png" alt="Laptop" class="device-image" loading="lazy"
+                                    decoding="async">
+                                <div class="screen-content-laptop">
+                                    <img src="./assets/proyecto-cgr.png" alt="Grupo CGR" loading="lazy"
+                                        decoding="async">
+                                </div>
+                            </div>
+                            <div class="mockup-celular">
+                                <img src="./assets/celular.png" alt="Celular" class="device-image" loading="lazy"
+                                    decoding="async">
+                                <div class="screen-content-celular">
+                                    <img src="./assets/proyecto_cel_cgr.jpg" alt="Grupo CGR Mobile" loading="lazy"
+                                        decoding="async">
                                 </div>
                             </div>
                         </div>
@@ -612,7 +649,7 @@
         </section>
 
         <!-- =========================================
-             SECCIÓN TESTIMONIOS (INTACTA)
+             SECCIÓN TESTIMONIOS
              ========================================= -->
         <section id="testimonios" class="section-padding bg-subtle">
             <div class="container reveal">
@@ -644,8 +681,8 @@
                                     <span>Fundador, Calentadores Calderas</span>
                                 </div>
                                 <div class="company-logo">
-                                    <img src="assets/logo-calderas.png" alt="Calentadores Calderas"
-                                        onerror="this.style.display='none'">
+                                    <img src="assets/logo-calderas.png" alt="Calentadores Calderas" loading="lazy"
+                                        decoding="async" onerror="this.style.display='none'">
                                 </div>
                             </div>
                         </div>
@@ -672,8 +709,8 @@
                                     <span>Manager Operativo, Alitas Dival</span>
                                 </div>
                                 <div class="company-logo">
-                                    <img src="assets/logo-alitasdival.png" alt="Alitas Dival"
-                                        onerror="this.style.display='none'">
+                                    <img src="assets/logo-alitasdival.png" alt="Alitas Dival" loading="lazy"
+                                        decoding="async" onerror="this.style.display='none'">
                                 </div>
                             </div>
                         </div>
@@ -683,7 +720,7 @@
         </section>
 
         <!-- =========================================
-             FAQ ACORDEÓN (INTACTA)
+             FAQ ACORDEÓN
              ========================================= -->
         <section id="faq" class="section-padding">
             <div class="container reveal">
@@ -691,7 +728,7 @@
 
                 <div class="faq-container">
                     <div class="faq-item glass-panel">
-                        <button class="faq-question">
+                        <button class="faq-question" type="button">
                             <span>¿Cuánto tiempo tarda en estar lista mi página web?</span>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <polyline points="6 9 12 15 18 9"></polyline>
@@ -704,7 +741,7 @@
                     </div>
 
                     <div class="faq-item glass-panel">
-                        <button class="faq-question">
+                        <button class="faq-question" type="button">
                             <span>No tengo conocimientos técnicos, ¿ustedes me ayudan?</span>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <polyline points="6 9 12 15 18 9"></polyline>
@@ -717,7 +754,7 @@
                     </div>
 
                     <div class="faq-item glass-panel">
-                        <button class="faq-question">
+                        <button class="faq-question" type="button">
                             <span>¿Cuáles son las formas y tiempos de pago?</span>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <polyline points="6 9 12 15 18 9"></polyline>
@@ -730,7 +767,7 @@
                     </div>
 
                     <div class="faq-item glass-panel">
-                        <button class="faq-question">
+                        <button class="faq-question" type="button">
                             <span>¿Mi página web se verá bien en celulares?</span>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <polyline points="6 9 12 15 18 9"></polyline>
@@ -744,7 +781,7 @@
                     </div>
 
                     <div class="faq-item glass-panel">
-                        <button class="faq-question">
+                        <button class="faq-question" type="button">
                             <span>¿Apareceré en Google automáticamente?</span>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <polyline points="6 9 12 15 18 9"></polyline>
@@ -758,7 +795,7 @@
                     </div>
 
                     <div class="faq-item glass-panel">
-                        <button class="faq-question">
+                        <button class="faq-question" type="button">
                             <span>¿Quién es el dueño de la página y el dominio?</span>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <polyline points="6 9 12 15 18 9"></polyline>
@@ -775,7 +812,7 @@
         </section>
 
         <!-- =========================================
-             SECCIÓN EMPEZAR PROYECTO / CONTACTO (INTACTA)
+             SECCIÓN EMPEZAR PROYECTO / CONTACTO
              ========================================= -->
         <section id="contacto" class="section-padding bg-subtle">
             <div class="container split-layout reveal">
@@ -840,7 +877,7 @@
                 <!-- Columna 1: Marca -->
                 <div class="footer-brand">
                     <a href="#inicio" class="footer-logo">
-                        <img src="assets/LOGO-DETECH.png" alt="DETECH Logo">
+                        <img src="assets/LOGO-DETECH.png" alt="DETECH Logo" loading="lazy" decoding="async">
                     </a>
                     <p class="footer-tagline">
                         Webs, tiendas online y software a medida de alto rendimiento para impulsar empresas y negocios.
@@ -922,7 +959,8 @@
         <div class="ai-chat-window hidden" id="ai-chat-window" role="dialog" aria-label="Asistente IA DEX de DETECH">
             <div class="ai-chat-header">
                 <div class="ai-agent-info">
-                    <img src="./assets/dexai.png" alt="DEX IA" class="ai-header-bot-img">
+                    <img src="./assets/dexai.png" alt="DEX IA" class="ai-header-bot-img" loading="lazy"
+                        decoding="async">
                     <div class="ai-agent-title">
                         <strong>DEX · DETECH AI</strong>
                         <span>En línea</span>
@@ -960,7 +998,7 @@
 
             <!-- Leyenda tecnológica Gemini -->
             <div class="ai-powered-footer">
-                <svg width="8" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <svg width="10" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path
                         d="M12 2C12.4 7.3 16.7 11.6 22 12C16.7 12.4 12.4 16.7 12 22C11.6 16.7 7.3 12.4 2 12C7.3 11.6 11.6 7.3 12 2Z" />
                 </svg>
@@ -978,28 +1016,13 @@
 
             <button type="button" class="ai-floating-trigger" id="ai-toggle-btn"
                 aria-label="Abrir chat con DEX, la IA de DETECH">
-                <img src="./assets/dexai.png" alt="DEX IA de DETECH" class="ai-trigger-png">
+                <img src="./assets/dexai.png" alt="DEX IA de DETECH" class="ai-trigger-png" loading="lazy"
+                    decoding="async">
             </button>
         </div>
     </div>
 
-    <!-- Fila inferior: Globo de saludo corto + Solo tu imagen PNG (sin círculo ni borde) -->
-    <div class="ai-launcher-row">
-        <div class="ai-greeting-bubble hidden" id="ai-greeting-bubble">
-            <button type="button" class="ai-greeting-close" id="ai-greeting-close"
-                aria-label="Cerrar saludo">&times;</button>
-            <p id="ai-greeting-text">Hola! soy <strong>DEX</strong>, la IA de DETECH. ¿En qué te puedo ayudar?</p>
-        </div>
-
-        <button type="button" class="ai-floating-trigger" id="ai-toggle-btn"
-            aria-label="Abrir chat con DEX, la IA de DETECH">
-            <!-- Reemplaza este src por tu PNG transparente en assets/ (ej. assets/dex-bot.png) -->
-            <img src="./assets/dexai.png" alt="DEX IA de DETECH" class="ai-trigger-png">
-        </button>
-    </div>
-    </div>
-
-    <script src="script.js"></script>
+    <script src="script.js?v=5" defer></script>
 </body>
 
 </html>
