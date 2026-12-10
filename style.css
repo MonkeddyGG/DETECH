@@ -1095,21 +1095,22 @@ header.scrolled .nav-container {
 
 .mockup-laptop .device-image {
     width: 100%;
+    height: auto;
+    /* Mantiene la proporción natural exacta de Laptop.png */
     display: block;
-    aspect-ratio: 1.65;
-    object-fit: fill;
     filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.8));
 }
 
 .screen-content-laptop {
     position: absolute;
-    top: 7%;
-    left: 12.55%;
-    width: 75%;
-    height: 81%;
-    border-radius: 12px;
+    /* Ajusta ligeramente estos % si tu marco de laptop tiene bordes más finos o gruesos */
+    top: 6.5%;
+    left: 12.2%;
+    width: 75.6%;
+    height: 82%;
+    border-radius: 10px;
     overflow: hidden;
-    background: #000;
+    background: #010308;
 }
 
 .screen-content-laptop img {
@@ -1117,6 +1118,7 @@ header.scrolled .nav-container {
     height: 100%;
     object-fit: cover;
     object-position: top center;
+    /* Prioriza el header y el Hero de tus sitios */
     display: block;
 }
 

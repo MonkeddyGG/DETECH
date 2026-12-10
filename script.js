@@ -1,5 +1,5 @@
 function initDetechApp() {
-    /* --- ASISTENTE IA DEX (SEGURO CON LÍMITE DE PREGUNTAS) --- */
+    /* --- ASISTENTE IA DEX (SEGURO CON LÍMITE DE PREGUNTAS E HISTORIAL) --- */
     const aiToggleBtn = document.getElementById('ai-toggle-btn');
     const aiCloseBtn = document.getElementById('ai-close-btn');
     const aiChatWindow = document.getElementById('ai-chat-window');
@@ -17,6 +17,7 @@ function initDetechApp() {
     const STORAGE_KEY = 'detech_ai_quota_v1';
     let isWaitingResponse = false;
     let greetingDismissed = false;
+    let chatHistory = [];
 
     function getQuotaState() {
         const now = Date.now();
@@ -94,7 +95,10 @@ function initDetechApp() {
             const response = await fetch('/api/chat', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ message: cleanText })
+                body: JSON.stringify({
+                    message: cleanText,
+                    history: chatHistory
+                })
             });
 
             const data = await response.json();
@@ -103,6 +107,12 @@ function initDetechApp() {
             if (!response.ok) {
                 appendSafeMessage(data.error || 'No se pudo procesar tu consulta en este momento.', 'bot');
             } else {
+                chatHistory.push({ role: 'user', text: cleanText });
+                chatHistory.push({ role: 'model', text: data.reply });
+                if (chatHistory.length > 6) {
+                    chatHistory = chatHistory.slice(-6);
+                }
+
                 const state = getQuotaState();
                 state.used += 1;
                 try {
