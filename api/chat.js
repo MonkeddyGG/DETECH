@@ -241,7 +241,8 @@ module.exports = async function handler(req, res) {
         return res.status(400).json({ error: 'Escribe una consulta válida.' });
     }
 
-    // Easter egg privado: solo responde si preguntan específicamente por el cariño de Diego o Dieguito hacia Ary
+    // Easter egg privado:
+
     const normalizedMsg = cleanMessage
         .toLowerCase()
         .normalize('NFD')
