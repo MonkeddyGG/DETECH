@@ -1,5 +1,5 @@
 function initDetechApp() {
-    /* --- ASISTENTE IA DEX (SEGURO CON LÍMITE DE PREGUNTAS E HISTORIAL) --- */
+    /* --- ASISTENTE IA DEX (SEGURO CON LÍMITE DE 15 PREGUNTAS E HISTORIAL) --- */
     const aiToggleBtn = document.getElementById('ai-toggle-btn');
     const aiCloseBtn = document.getElementById('ai-close-btn');
     const aiChatWindow = document.getElementById('ai-chat-window');
@@ -13,11 +13,36 @@ function initDetechApp() {
     const aiGreetingBubble = document.getElementById('ai-greeting-bubble');
     const aiGreetingClose = document.getElementById('ai-greeting-close');
 
-    const MAX_QUESTIONS_PER_DAY = 8;
-    const STORAGE_KEY = 'detech_ai_quota_v1';
+    const MAX_QUESTIONS_PER_DAY = 15;
+    const MAX_INPUT_CHARS = 380;
+    const MAX_HISTORY_ITEMS = 12; // Sincronizado con los 12 turnos del backend
+    const FETCH_TIMEOUT_MS = 12000;
+    const STORAGE_KEY = 'detech_ai_quota_v2';
+    const HISTORY_SESSION_KEY = 'detech_ai_session_history_v1';
+
     let isWaitingResponse = false;
     let greetingDismissed = false;
-    let chatHistory = [];
+    let chatHistory = loadSessionHistory();
+
+    function loadSessionHistory() {
+        try {
+            const raw = sessionStorage.getItem(HISTORY_SESSION_KEY);
+            if (!raw) return [];
+            const parsed = JSON.parse(raw);
+            if (!Array.isArray(parsed)) return [];
+            return parsed
+                .filter(item => item && (item.role === 'user' || item.role === 'model') && typeof item.text === 'string')
+                .slice(-MAX_HISTORY_ITEMS);
+        } catch (_) {
+            return [];
+        }
+    }
+
+    function saveSessionHistory() {
+        try {
+            sessionStorage.setItem(HISTORY_SESSION_KEY, JSON.stringify(chatHistory.slice(-MAX_HISTORY_ITEMS)));
+        } catch (_) { }
+    }
 
     function getQuotaState() {
         const now = Date.now();
@@ -26,11 +51,15 @@ function initDetechApp() {
             const raw = localStorage.getItem(STORAGE_KEY);
             if (raw) {
                 const parsed = JSON.parse(raw);
-                if (now - parsed.resetAt < dayMs) {
-                    return parsed;
+                const validUsed = Number.isInteger(parsed.used) && parsed.used >= 0 && parsed.used <= MAX_QUESTIONS_PER_DAY;
+                const validReset = typeof parsed.resetAt === 'number' && parsed.resetAt <= now && (now - parsed.resetAt < dayMs);
+
+                if (validUsed && validReset) {
+                    return { used: parsed.used, resetAt: parsed.resetAt };
                 }
             }
         } catch (_) { }
+
         const fresh = { used: 0, resetAt: now };
         try {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
@@ -38,17 +67,31 @@ function initDetechApp() {
         return fresh;
     }
 
+    function setChipsDisabled(disabled) {
+        aiChips.forEach(chip => {
+            chip.disabled = disabled;
+            chip.style.pointerEvents = disabled ? 'none' : '';
+            chip.style.opacity = disabled ? '0.6' : '';
+        });
+    }
+
     function updateQuotaUI() {
         const state = getQuotaState();
         const remaining = Math.max(0, MAX_QUESTIONS_PER_DAY - state.used);
+
         if (aiQuotaPill) {
             aiQuotaPill.textContent = `${remaining}/${MAX_QUESTIONS_PER_DAY}`;
         }
-        if (remaining === 0 && aiChatInput && aiSendBtn) {
-            aiChatInput.disabled = true;
-            aiSendBtn.disabled = true;
-            aiChatInput.placeholder = 'Límite diario alcanzado. Escríbenos por WhatsApp.';
+
+        if (remaining === 0) {
+            if (aiChatInput) {
+                aiChatInput.disabled = true;
+                aiChatInput.placeholder = 'Límite diario alcanzado. Escríbenos por WhatsApp.';
+            }
+            if (aiSendBtn) aiSendBtn.disabled = true;
+            setChipsDisabled(true);
         }
+
         return remaining;
     }
 
@@ -75,12 +118,13 @@ function initDetechApp() {
     }
 
     async function sendToDetechAI(rawMessage) {
-        const cleanText = rawMessage.trim().slice(0, 300);
-        if (!cleanText || isWaitingResponse) return;
+        if (typeof rawMessage !== 'string') return;
+        const cleanText = rawMessage.replace(/[\u0000-\u001F\u007F]/g, '').trim().slice(0, MAX_INPUT_CHARS);
+        if (cleanText.length < 2 || isWaitingResponse) return;
 
         const remaining = updateQuotaUI();
         if (remaining <= 0) {
-            appendSafeMessage('Has alcanzado el límite de 8 consultas gratuitas por hoy. Contáctanos directo al WhatsApp 55 7421 1364 para atención personalizada.', 'bot');
+            appendSafeMessage(`Has alcanzado el límite de ${MAX_QUESTIONS_PER_DAY} consultas gratuitas por hoy. Contáctanos directo al WhatsApp 55 7421 1364 para atención personalizada.`, 'bot');
             return;
         }
 
@@ -89,11 +133,16 @@ function initDetechApp() {
 
         isWaitingResponse = true;
         if (aiSendBtn) aiSendBtn.disabled = true;
+        setChipsDisabled(true);
+
         const typingNode = appendSafeMessage('DEX está escribiendo...', 'bot typing');
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
 
         try {
             const response = await fetch('/api/chat', {
                 method: 'POST',
+                signal: controller.signal,
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     message: cleanText,
@@ -101,33 +150,49 @@ function initDetechApp() {
                 })
             });
 
-            const data = await response.json();
+            let data = {};
+            try {
+                data = await response.json();
+            } catch (_) { }
+
             if (typingNode) typingNode.remove();
 
-            if (!response.ok) {
+            if (!response.ok || typeof data.reply !== 'string' || !data.reply.trim()) {
                 appendSafeMessage(data.error || 'No se pudo procesar tu consulta en este momento.', 'bot');
             } else {
+                const replyText = data.reply.trim();
                 chatHistory.push({ role: 'user', text: cleanText });
-                chatHistory.push({ role: 'model', text: data.reply });
-                if (chatHistory.length > 6) {
-                    chatHistory = chatHistory.slice(-6);
+                chatHistory.push({ role: 'model', text: replyText });
+                if (chatHistory.length > MAX_HISTORY_ITEMS) {
+                    chatHistory = chatHistory.slice(-MAX_HISTORY_ITEMS);
                 }
+                saveSessionHistory();
 
                 const state = getQuotaState();
-                state.used += 1;
+                state.used = Math.min(MAX_QUESTIONS_PER_DAY, state.used + 1);
                 try {
                     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
                 } catch (_) { }
+
                 updateQuotaUI();
-                appendSafeMessage(data.reply, 'bot');
+                appendSafeMessage(replyText, 'bot');
             }
         } catch (err) {
             if (typingNode) typingNode.remove();
-            appendSafeMessage('Error de conexión. También puedes escribirnos al 55 7421 1364 o contactosdetech@gmail.com.', 'bot');
+            const msg = err.name === 'AbortError'
+                ? 'La respuesta tardó demasiado. Intenta de nuevo o escríbenos por WhatsApp al 55 7421 1364.'
+                : 'Error de conexión. También puedes escribirnos al 55 7421 1364 o contactosdetech@gmail.com.';
+            appendSafeMessage(msg, 'bot');
         } finally {
+            clearTimeout(timeoutId);
             isWaitingResponse = false;
-            if (updateQuotaUI() > 0 && aiSendBtn) {
-                aiSendBtn.disabled = false;
+            const currentRemaining = updateQuotaUI();
+            if (currentRemaining > 0) {
+                if (aiSendBtn) aiSendBtn.disabled = false;
+                setChipsDisabled(false);
+                if (aiChatInput && !aiChatWindow?.classList.contains('hidden')) {
+                    aiChatInput.focus();
+                }
             }
         }
     }
@@ -147,6 +212,12 @@ function initDetechApp() {
             if (aiChatWindow.classList.contains('hidden')) {
                 openDexChat();
             } else {
+                aiChatWindow.classList.add('hidden');
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !aiChatWindow.classList.contains('hidden')) {
                 aiChatWindow.classList.add('hidden');
             }
         });
@@ -175,6 +246,7 @@ function initDetechApp() {
     }
 
     if (aiChatForm && aiChatInput) {
+        aiChatInput.setAttribute('maxlength', String(MAX_INPUT_CHARS));
         aiChatForm.addEventListener('submit', (e) => {
             e.preventDefault();
             sendToDetechAI(aiChatInput.value);
@@ -183,6 +255,7 @@ function initDetechApp() {
 
     aiChips.forEach(chip => {
         chip.addEventListener('click', () => {
+            if (isWaitingResponse) return;
             const prompt = chip.getAttribute('data-prompt');
             if (prompt) sendToDetechAI(prompt);
         });

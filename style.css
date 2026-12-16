@@ -1915,8 +1915,8 @@ header.scrolled .nav-container {
 }
 
 .ai-header-bot-img {
-    width: 36px;
-    height: 36px;
+    width: 60px;
+    height: 60px;
     object-fit: contain;
     display: block;
 }
