@@ -248,10 +248,11 @@ module.exports = async function handler(req, res) {
         .replace(/[\u0300-\u036f]/g, '');
 
     const mentionsDiego = /\bdiego\b/.test(normalizedMsg);
+    const mentionsDieguito = /\bdieguito\b/.test(normalizedMsg);
     const mentionsAry = /\bary\b/.test(normalizedMsg);
     const mentionsLove = /\b(ama|quiere|adora|enamorado|cari[ñn]o|gusta)\b/.test(normalizedMsg);
 
-    if (mentionsDiego && mentionsAry && mentionsLove) {
+    if (mentionsDiego && mentionsAry && mentionsLove && mentionsDieguito) {
         return res.status(200).json({
             reply: '¡Por supuesto! Diego adora muchísimo a su Ary ❤️'
         });
