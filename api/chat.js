@@ -241,7 +241,7 @@ module.exports = async function handler(req, res) {
         return res.status(400).json({ error: 'Escribe una consulta válida.' });
     }
 
-    // Easter egg privado: solo responde si preguntan específicamente por el cariño de Diego hacia Ary
+    // Easter egg privado: solo responde si preguntan específicamente por el cariño de Diego o Dieguito hacia Ary
     const normalizedMsg = cleanMessage
         .toLowerCase()
         .normalize('NFD')
@@ -252,9 +252,10 @@ module.exports = async function handler(req, res) {
     const mentionsAry = /\bary\b/.test(normalizedMsg);
     const mentionsLove = /\b(ama|quiere|adora|enamorado|cari[ñn]o|gusta)\b/.test(normalizedMsg);
 
-    if (mentionsDiego && mentionsAry && mentionsLove && mentionsDieguito) {
+    if ((mentionsDiego || mentionsDieguito) && mentionsAry && mentionsLove) {
+        const nombre = mentionsDieguito ? 'Dieguito' : 'Diego';
         return res.status(200).json({
-            reply: '¡Por supuesto! Diego adora muchísimo a su Ary ❤️'
+            reply: `¡Por supuesto! ${nombre} ama muchísimo a su Ary ❤️`
         });
     }
 
